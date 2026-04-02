@@ -1,0 +1,98 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: userId (matches auth.uid)
+    // Fields:
+    //   - uid: string (required)
+    //   - email: string (required, email format)
+    //   - displayName: string (optional)
+    //   - onboarded: boolean (required)
+    //   - createdAt: timestamp (optional)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'onboarded']) &&
+             data.uid == request.auth.uid &&
+             isValidEmail(data.email) &&
+             data.onboarded is bool;
+    }
+
+    function isValidUserUpdate(userId) {
+      return isOwner(userId) &&
+             request.resource.data.uid == resource.data.uid &&
+             request.resource.data.uid == request.auth.uid &&
+             request.resource.data.email == resource.data.email &&
+             isValidEmail(request.resource.data.email) &&
+             request.resource.data.onboarded is bool;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin') ||
+          (request.auth.token.email == "shivam.visionarycue@gmail.com" && request.auth.token.email_verified == true) ||
+          (request.auth.token.email == "shivam.madan@visionarycue.org" && request.auth.token.email_verified == true)
+        );
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isValidUserUpdate(userId) || isAdmin();
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read, create: if isOwner(userId) || isAdmin();
+        allow update, delete: if isOwner(userId) || isAdmin();
+      }
+
+      match /contacts/{contactId} {
+        allow read, create, update, delete: if isOwner(userId) || isAdmin();
+      }
+
+      match /broadcasts/{broadcastId} {
+        allow read, create, update, delete: if isOwner(userId) || isAdmin();
+      }
+
+      match /callLogs/{callLogId} {
+        allow read, create, update, delete: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    match /whatsapp_messages/{messageId} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Only the backend webhook server should write here
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

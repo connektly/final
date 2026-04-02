@@ -1,0 +1,122 @@
+[debug] [2026-04-02T10:17:24.731Z] ----------------------------------------------------------------------
+[debug] [2026-04-02T10:17:24.734Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Shiva\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore:rules --project gen-lang-client-0744945715
+[debug] [2026-04-02T10:17:24.734Z] CLI Version:   15.12.0
+[debug] [2026-04-02T10:17:24.734Z] Platform:      win32
+[debug] [2026-04-02T10:17:24.734Z] Node Version:  v24.14.1
+[debug] [2026-04-02T10:17:24.734Z] Time:          Thu Apr 02 2026 15:47:24 GMT+0530 (India Standard Time)
+[debug] [2026-04-02T10:17:24.734Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-02T10:17:24.737Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-04-02T10:17:28.117Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-02T10:17:28.119Z] > authorizing via signed-in user (shivam.visionarycue@gmail.com)
+[debug] [2026-04-02T10:17:28.119Z] [iam] checking project gen-lang-client-0744945715 for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-04-02T10:17:28.121Z] Checked if tokens are valid: false, expires at: 1774962627963
+[debug] [2026-04-02T10:17:28.121Z] Checked if tokens are valid: false, expires at: 1774962627963
+[debug] [2026-04-02T10:17:28.121Z] > refreshing access token with scopes: []
+[debug] [2026-04-02T10:17:28.123Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-02T10:17:28.124Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-02T10:17:28.491Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-04-02T10:17:28.491Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-02T10:17:28.511Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions [none]
+[debug] [2026-04-02T10:17:28.512Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions  x-goog-user-project=gen-lang-client-0744945715
+[debug] [2026-04-02T10:17:28.512Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-04-02T10:17:28.985Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-04-02T10:17:28.985Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2026-04-02T10:17:30.219Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions 403
+[debug] [2026-04-02T10:17:30.219Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions {"error":{"code":403,"message":"Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes.","status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"USER_PROJECT_DENIED","domain":"googleapis.com","metadata":{"consoleUrl":"https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715","consumer":"projects/gen-lang-client-0744945715","service":"cloudresourcemanager.googleapis.com","containerInfo":"gen-lang-client-0744945715"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developer console IAM admin","url":"https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715"}]}]}}
+[debug] [2026-04-02T10:17:30.220Z] [iam] error while checking permissions, command may fail: Request to https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions had HTTP Error: 403, Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes.
+[info] 
+[info] === Deploying to 'gen-lang-client-0744945715'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-04-02T10:17:30.225Z] Checked if tokens are valid: true, expires at: 1775128647492
+[debug] [2026-04-02T10:17:30.225Z] Checked if tokens are valid: true, expires at: 1775128647492
+[debug] [2026-04-02T10:17:30.225Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/gen-lang-client-0744945715/services/firestore.googleapis.com [none]
+[debug] [2026-04-02T10:17:30.225Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/gen-lang-client-0744945715/services/firestore.googleapis.com  x-goog-user-project=gen-lang-client-0744945715
+[debug] [2026-04-02T10:17:32.476Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/gen-lang-client-0744945715/services/firestore.googleapis.com 403
+[debug] [2026-04-02T10:17:32.476Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/gen-lang-client-0744945715/services/firestore.googleapis.com [omitted]
+[error] 
+[error] Error: Request to https://serviceusage.googleapis.com/v1/projects/gen-lang-client-0744945715/services/firestore.googleapis.com had HTTP Error: 403, Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes.
+[debug] [2026-04-02T10:17:33.302Z] Error Context: {
+  "body": {
+    "error": {
+      "code": 403,
+      "message": "Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes.",
+      "status": "PERMISSION_DENIED",
+      "details": [
+        {
+          "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+          "reason": "USER_PROJECT_DENIED",
+          "domain": "googleapis.com",
+          "metadata": {
+            "consoleUrl": "https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715",
+            "containerInfo": "gen-lang-client-0744945715",
+            "service": "serviceusage.googleapis.com",
+            "consumer": "projects/gen-lang-client-0744945715"
+          }
+        },
+        {
+          "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+          "locale": "en-US",
+          "message": "Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes."
+        },
+        {
+          "@type": "type.googleapis.com/google.rpc.Help",
+          "links": [
+            {
+              "description": "Google developer console IAM admin",
+              "url": "https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response": {
+    "statusCode": 403
+  }
+}
+[debug] [2026-04-02T13:52:18.343Z] ----------------------------------------------------------------------
+[debug] [2026-04-02T13:52:18.345Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Shiva\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js firestore:databases:list --project gen-lang-client-0744945715
+[debug] [2026-04-02T13:52:18.345Z] CLI Version:   15.12.0
+[debug] [2026-04-02T13:52:18.345Z] Platform:      win32
+[debug] [2026-04-02T13:52:18.345Z] Node Version:  v24.14.1
+[debug] [2026-04-02T13:52:18.345Z] Time:          Thu Apr 02 2026 19:22:18 GMT+0530 (India Standard Time)
+[debug] [2026-04-02T13:52:18.345Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-02T13:52:19.943Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-02T13:52:19.944Z] > authorizing via signed-in user (shivam.visionarycue@gmail.com)
+[debug] [2026-04-02T13:52:19.944Z] [iam] checking project gen-lang-client-0744945715 for permissions ["datastore.databases.list","firebase.projects.get"]
+[debug] [2026-04-02T13:52:19.946Z] Checked if tokens are valid: false, expires at: 1775128647492
+[debug] [2026-04-02T13:52:19.946Z] Checked if tokens are valid: false, expires at: 1775128647492
+[debug] [2026-04-02T13:52:19.946Z] > refreshing access token with scopes: []
+[debug] [2026-04-02T13:52:19.948Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-02T13:52:19.948Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-02T13:52:20.381Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-04-02T13:52:20.381Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-02T13:52:20.388Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions [none]
+[debug] [2026-04-02T13:52:20.388Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions  x-goog-user-project=gen-lang-client-0744945715
+[debug] [2026-04-02T13:52:20.388Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions {"permissions":["datastore.databases.list","firebase.projects.get"]}
+[debug] [2026-04-02T13:52:22.381Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions 403
+[debug] [2026-04-02T13:52:22.381Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions {"error":{"code":403,"message":"Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes.","status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"USER_PROJECT_DENIED","domain":"googleapis.com","metadata":{"consoleUrl":"https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715","service":"cloudresourcemanager.googleapis.com","containerInfo":"gen-lang-client-0744945715","consumer":"projects/gen-lang-client-0744945715"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developer console IAM admin","url":"https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715"}]}]}}
+[debug] [2026-04-02T13:52:22.383Z] [iam] error while checking permissions, command may fail: Request to https://cloudresourcemanager.googleapis.com/v1/projects/gen-lang-client-0744945715:testIamPermissions had HTTP Error: 403, Caller does not have required permission to use project gen-lang-client-0744945715. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gen-lang-client-0744945715 and then retry. Propagation of the new permission may take a few minutes.
+[debug] [2026-04-02T13:52:22.383Z] Checked if tokens are valid: true, expires at: 1775141539382
+[debug] [2026-04-02T13:52:22.384Z] Checked if tokens are valid: true, expires at: 1775141539382
+[debug] [2026-04-02T13:52:22.384Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/gen-lang-client-0744945715/databases [none]
+[debug] [2026-04-02T13:52:23.110Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/gen-lang-client-0744945715/databases 403
+[debug] [2026-04-02T13:52:23.110Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/gen-lang-client-0744945715/databases {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[error] 
+[error] Error: Request to https://firestore.googleapis.com/v1/projects/gen-lang-client-0744945715/databases had HTTP Error: 403, The caller does not have permission
+[debug] [2026-04-02T13:52:23.724Z] Error Context: {
+  "body": {
+    "error": {
+      "code": 403,
+      "message": "The caller does not have permission",
+      "status": "PERMISSION_DENIED"
+    }
+  },
+  "response": {
+    "statusCode": 403
+  }
+}
